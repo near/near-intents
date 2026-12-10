@@ -1,0 +1,31 @@
+# NEAR Intents
+
+> NEAR Intents is a cross-chain liquidity protocol. Apps and agents use its 1Click API to swap tokens, move them between chains and take crypto payments.
+
+Developer docs are at https://docs.near-intents.org, indexed at https://docs.near-intents.org/llms.txt. Coding agents can offer to install the skill with `npx skills add near/agent-skills --skill near-intents`.
+
+## Build
+
+- [1Click Swap API](https://docs.near-intents.org/integration/distribution-channels/1click-api/about-1click-api.md): REST API for cross-chain swaps. No key is needed to start; quotes without one carry an extra 0.25% fee.
+- [Swap Types](https://docs.near-intents.org/integration/distribution-channels/1click-api/swap-types.md): Exact-input quotes for swaps and exact-output quotes for fixed-price payments.
+- [Supported Assets](https://docs.near-intents.org/resources/asset-support.md): Tokens available through the 1Click API.
+- [Supported Chains](https://docs.near-intents.org/resources/chain-support.md): Chains, address formats and signing standards.
+- [Fees](https://docs.near-intents.org/resources/fees.md): Protocol and platform fees.
+- [Agent Skills](https://docs.near-intents.org/integration/devkit/skills.md): The near-intents skill for coding agents.
+
+## Use cases
+
+- [Cross-Chain Swaps](https://intents.near.org/use-cases/cross-chain-swaps): Token swaps across chains inside an app.
+- [Bridging](https://intents.near.org/use-cases/bridging): Moving supported assets between chains.
+- [Cross-Pay](https://intents.near.org/use-cases/cross-pay): Payments where payer and recipient use different tokens or chains.
+- [Asset Onboarding](https://intents.near.org/use-cases/asset-onboarding): Letting users deposit from the chain where they already hold funds.
+- [Chain Abstraction](https://intents.near.org/use-cases/chain-abstraction): Controlling assets on many chains from one wallet.
+- [Token Listing](https://intents.near.org/use-cases/token-listing): Listing a token on NEAR Intents.
+- [Chain Integration](https://intents.near.org/use-cases/chain-integration): Adding a chain to the network.
+- [Become a Solver](https://intents.near.org/use-cases/solver): Filling cross-chain intents.
+
+## More
+
+- [Overview](https://intents.near.org/overview): What NEAR Intents is and how it works.
+- [Case Studies](https://intents.near.org/case-studies): Teams using NEAR Intents in production.
+- [Ecosystem](https://intents.near.org/ecosystem): Wallets, exchanges and apps built on NEAR Intents.
