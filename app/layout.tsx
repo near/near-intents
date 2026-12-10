@@ -4,6 +4,8 @@ import './globals.css';
 import { LenisProvider } from '@/lib/lenis-provider';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 import { ANNOUNCEMENT_INIT_SCRIPT } from '@/lib/announcement';
+import { getAllTimeVolumeUsd } from '@/lib/dune';
+import { ALL_TIME_VOLUME_LABEL, formatVolume } from '@/lib/formatVolume';
 
 // FK Grotesk Mono
 const fkGroteskMono = localFont({
@@ -64,26 +66,31 @@ const fkGrotesk = localFont({
   variable: '--font-grotesk',
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: 'NEAR Intents - The Universal Liquidity Protocol',
-  description:
-    'NEAR Intents powers one-click cross-chain swaps, unified liquidity, and universal execution for onchain markets.',
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  const volumeUsd = await getAllTimeVolumeUsd();
+  const volumeLabel = volumeUsd != null ? formatVolume(volumeUsd) : ALL_TIME_VOLUME_LABEL;
+
+  return {
+    metadataBase: new URL(SITE_URL),
     title: 'NEAR Intents - The Universal Liquidity Protocol',
-    description: 'Cross-chain swaps simplified. $13B+ all-time volume across 35+ chains.',
-    siteName: SITE_NAME,
-    type: 'website',
-    locale: 'en_US',
-    images: [{ url: '/og.png', width: 973, height: 661, alt: SITE_NAME }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'NEAR Intents',
-    description: 'The universal liquidity protocol',
-    images: ['/og.png'],
-  },
-};
+    description:
+      'NEAR Intents powers one-click cross-chain swaps, unified liquidity, and universal execution for onchain markets.',
+    openGraph: {
+      title: 'NEAR Intents - The Universal Liquidity Protocol',
+      description: `Cross-chain swaps simplified. ${volumeLabel} all-time volume across 38+ chains.`,
+      siteName: SITE_NAME,
+      type: 'website',
+      locale: 'en_US',
+      images: [{ url: '/og.png', width: 973, height: 661, alt: SITE_NAME }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'NEAR Intents',
+      description: 'The universal liquidity protocol',
+      images: ['/og.png'],
+    },
+  };
+}
 
 export default function RootLayout({
   children,

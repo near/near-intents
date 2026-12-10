@@ -10,6 +10,8 @@ import { NewsSection } from '@/components/sections/NewsSection';
 import { FooterCTA } from '@/components/sections/FooterCTA';
 import { getChainIcons } from '@/lib/airtable';
 import { getProtocolStats } from '@/lib/clickhouse';
+import { getAllTimeVolumeUsd } from '@/lib/dune';
+import { formatVolume } from '@/lib/formatVolume';
 import { buildMetadata } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -22,13 +24,21 @@ export const metadata = buildMetadata({
 });
 
 export default async function Home() {
-  const [chainIcons, stats] = await Promise.all([getChainIcons(), getProtocolStats()]);
+  const [chainIcons, stats, volumeUsd] = await Promise.all([
+    getChainIcons(),
+    getProtocolStats(),
+    getAllTimeVolumeUsd(),
+  ]);
   const initialLogos = chainIcons.map(icon => ({ src: icon.logo_bw_url, alt: icon.name }));
 
   return (
     <div className="min-h-screen bg-[#1E1E1E] text-white font-sans selection:bg-brand-orange-500 selection:text-black">
       <Navigation />
-      <Hero initialLogos={initialLogos} stats={stats ?? undefined} />
+      <Hero
+        initialLogos={initialLogos}
+        stats={stats ?? undefined}
+        volumeLabel={volumeUsd != null ? formatVolume(volumeUsd) : undefined}
+      />
       <HowItWorks />
       <FeatureCards />
       <div className="hidden">

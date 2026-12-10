@@ -1,7 +1,7 @@
-// HOTFIX: all-time volume taken from Dune (https://dune.com/near/near-intents, public + confidential intents).
-// The ClickHouse table only covers public intents, so it under-reports the total.
-// Remove once ClickHouse includes confidential volume or the stat is read from Dune's API.
-export const ALL_TIME_VOLUME_LABEL = '$33B+';
+// Fallbacks shown only when the Dune API (lib/dune.ts) is unavailable.
+// Values from Dune as of 2026-12-10.
+export const ALL_TIME_VOLUME_LABEL = '$44B+';
+export const TOTAL_FEES_LABEL = '$71M+';
 
 export function formatVolume(usd: number): string {
   if (usd >= 1_000_000_000) {
