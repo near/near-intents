@@ -1,28 +1,29 @@
 import { ExternalLink } from 'lucide-react';
 import { getProtocolStats } from '@/lib/clickhouse';
-import { getTotalFees } from '@/lib/near-revenue-api';
-import { ALL_TIME_VOLUME_LABEL, formatVolume } from '@/lib/formatVolume';
+import { getAllTimeVolumeUsd, getTotalFeesUsd } from '@/lib/dune';
+import { ALL_TIME_VOLUME_LABEL, TOTAL_FEES_LABEL, formatVolume } from '@/lib/formatVolume';
 
 export default async function StatsBar() {
-  const [stats, totalFeesUsd] = await Promise.all([
+  const [stats, volumeUsd, totalFeesUsd] = await Promise.all([
     getProtocolStats(),
-    getTotalFees(),
+    getAllTimeVolumeUsd(),
+    getTotalFeesUsd(),
   ]);
 
   const items = [
     {
       label: 'Swap Volume',
-      value: ALL_TIME_VOLUME_LABEL,
+      value: volumeUsd != null ? formatVolume(volumeUsd) : ALL_TIME_VOLUME_LABEL,
       href: 'https://dune.com/near/near-intents',
     },
     {
       label: 'Fees Generated',
-      value: totalFeesUsd != null ? formatVolume(totalFeesUsd) : '$32.2M+',
+      value: totalFeesUsd != null ? formatVolume(totalFeesUsd) : TOTAL_FEES_LABEL,
       href: 'https://dune.com/near/near-intents',
     },
     {
       label: 'Chains Supported',
-      value: stats ? String(stats.chainCount) : '33',
+      value: stats ? String(stats.chainCount) : '38',
       href: 'https://docs.near-intents.org/resources/chain-support',
     },
   ];

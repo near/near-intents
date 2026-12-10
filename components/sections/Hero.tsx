@@ -10,9 +10,10 @@ import { ALL_TIME_VOLUME_LABEL } from '@/lib/formatVolume';
 interface HeroProps {
   initialLogos: { src: string; alt: string; logoColor?: 'white' | 'black' }[];
   stats?: { totalVolumeUsd: number; chainCount: number };
+  volumeLabel?: string;
 }
 
-export function Hero({ initialLogos, stats }: HeroProps) {
+export function Hero({ initialLogos, stats, volumeLabel = ALL_TIME_VOLUME_LABEL }: HeroProps) {
   const [logos] = useState(initialLogos);
   const sectionRef = useRef<HTMLElement>(null);
   const imageWrapperRef = useRef<HTMLDivElement>(null);
@@ -165,10 +166,10 @@ export function Hero({ initialLogos, stats }: HeroProps) {
       <div className="relative z-10 px-8 md:px-20 pb-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-3xl md:text-4xl font-bold text-brand-orange tracking-tight">
-            {ALL_TIME_VOLUME_LABEL}
+            {volumeLabel}
           </div>
           <div className="text-white mt-1 text-3xl md:text-4xl font-medium">
-            all-time volume across <span className="text-brand-orange font-bold">{stats ? `${stats.chainCount} chains` : '35 chains'}</span>
+            all-time volume across <span className="text-brand-orange font-bold">{stats ? `${stats.chainCount} chains` : '38 chains'}</span>
           </div>
         </div>
       </div>
