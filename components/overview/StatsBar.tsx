@@ -1,11 +1,10 @@
 import { ExternalLink } from 'lucide-react';
-import { getProtocolStats } from '@/lib/clickhouse';
 import { getAllTimeVolumeUsd, getTotalFeesUsd } from '@/lib/dune';
-import { ALL_TIME_VOLUME_LABEL, TOTAL_FEES_LABEL, formatVolume } from '@/lib/formatVolume';
+import { ALL_TIME_VOLUME_LABEL, CHAIN_COUNT_FALLBACK, TOTAL_FEES_LABEL, formatVolume } from '@/lib/formatVolume';
 
-export default async function StatsBar() {
-  const [stats, volumeUsd, totalFeesUsd] = await Promise.all([
-    getProtocolStats(),
+// chainCount = verified chains in Airtable (same list as the Supported Chains grid).
+export default async function StatsBar({ chainCount = CHAIN_COUNT_FALLBACK }: { chainCount?: number }) {
+  const [volumeUsd, totalFeesUsd] = await Promise.all([
     getAllTimeVolumeUsd(),
     getTotalFeesUsd(),
   ]);
@@ -23,7 +22,7 @@ export default async function StatsBar() {
     },
     {
       label: 'Chains Supported',
-      value: stats ? String(stats.chainCount) : '38',
+      value: String(chainCount),
       href: 'https://docs.near-intents.org/resources/chain-support',
     },
   ];

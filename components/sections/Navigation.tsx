@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CTAButton } from '@/components/shared/CTAButton';
-import { AnnouncementBar } from '@/components/shared/AnnouncementBar';
 import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
@@ -37,10 +36,7 @@ export function Navigation() {
 
   return (
     <>
-      {/* Reserves the announcement bar's height so page content isn't hidden under it */}
-      <div aria-hidden="true" className="announcement-spacer h-12 bg-black" />
       <nav className="fixed top-0 left-0 right-0 z-50 font-sans">
-        <AnnouncementBar />
         {/* backdrop-blur makes this div the containing block for the fixed mobile menu below,
             so its top-14/top-16 offsets are measured from here, not from the viewport */}
         <div className="bg-black/50 backdrop-blur-lg border-b border-white/10 px-8 md:px-12 lg:px-20">

@@ -5,15 +5,21 @@ import { AuroraRing } from '@/components/effects/AuroraRing';
 import { HeroCarouselLogo } from '@/components/shared/HeroCarouselLogo';
 import Image from 'next/image';
 import { useRef, useEffect, useState } from 'react';
-import { ALL_TIME_VOLUME_LABEL } from '@/lib/formatVolume';
+import { ALL_TIME_VOLUME_LABEL, CHAIN_COUNT_FALLBACK, TOTAL_FEES_LABEL } from '@/lib/formatVolume';
 
 interface HeroProps {
   initialLogos: { src: string; alt: string; logoColor?: 'white' | 'black' }[];
-  stats?: { totalVolumeUsd: number; chainCount: number };
+  chainCount?: number;
   volumeLabel?: string;
+  feesLabel?: string;
 }
 
-export function Hero({ initialLogos, stats, volumeLabel = ALL_TIME_VOLUME_LABEL }: HeroProps) {
+export function Hero({
+  initialLogos,
+  chainCount = CHAIN_COUNT_FALLBACK,
+  volumeLabel = ALL_TIME_VOLUME_LABEL,
+  feesLabel = TOTAL_FEES_LABEL,
+}: HeroProps) {
   const [logos] = useState(initialLogos);
   const sectionRef = useRef<HTMLElement>(null);
   const imageWrapperRef = useRef<HTMLDivElement>(null);
@@ -169,7 +175,10 @@ export function Hero({ initialLogos, stats, volumeLabel = ALL_TIME_VOLUME_LABEL 
             {volumeLabel}
           </div>
           <div className="text-white mt-1 text-3xl md:text-4xl font-medium">
-            all-time volume across <span className="text-brand-orange font-bold">{stats ? `${stats.chainCount} chains` : '38 chains'}</span>
+            all-time volume across <span className="text-brand-orange font-bold">{chainCount} chains</span>
+          </div>
+          <div className="text-white/80 mt-3 text-lg md:text-xl font-medium">
+            <span className="text-brand-orange font-bold">{feesLabel}</span> fees generated
           </div>
         </div>
       </div>

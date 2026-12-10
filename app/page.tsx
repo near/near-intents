@@ -9,8 +9,7 @@ import { FeatureHighlights } from '@/components/sections/FeatureHighlights';
 import { NewsSection } from '@/components/sections/NewsSection';
 import { FooterCTA } from '@/components/sections/FooterCTA';
 import { getChainIcons } from '@/lib/airtable';
-import { getProtocolStats } from '@/lib/clickhouse';
-import { getAllTimeVolumeUsd } from '@/lib/dune';
+import { getAllTimeVolumeUsd, getTotalFeesUsd } from '@/lib/dune';
 import { formatVolume } from '@/lib/formatVolume';
 import { buildMetadata } from '@/lib/seo';
 
@@ -24,10 +23,10 @@ export const metadata = buildMetadata({
 });
 
 export default async function Home() {
-  const [chainIcons, stats, volumeUsd] = await Promise.all([
+  const [chainIcons, volumeUsd, feesUsd] = await Promise.all([
     getChainIcons(),
-    getProtocolStats(),
     getAllTimeVolumeUsd(),
+    getTotalFeesUsd(),
   ]);
   const initialLogos = chainIcons.map(icon => ({ src: icon.logo_bw_url, alt: icon.name }));
 
@@ -36,8 +35,9 @@ export default async function Home() {
       <Navigation />
       <Hero
         initialLogos={initialLogos}
-        stats={stats ?? undefined}
+        chainCount={chainIcons.length > 0 ? chainIcons.length : undefined}
         volumeLabel={volumeUsd != null ? formatVolume(volumeUsd) : undefined}
+        feesLabel={feesUsd != null ? formatVolume(feesUsd) : undefined}
       />
       <HowItWorks />
       <FeatureCards />

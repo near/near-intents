@@ -39,7 +39,7 @@ export default async function OverviewPage() {
       <main className="bg-black text-white min-h-screen pt-16">
         <HeroSection />
         <PartnerMarquee />
-        <StatsBar />
+        <StatsBar chainCount={chainLogos.length > 0 ? chainLogos.length : undefined} />
         <CaseStudyCarousel caseStudies={caseStudies} />
         <UserTypeSelector />
         <div className="hidden"><TickerBoard /></div>
