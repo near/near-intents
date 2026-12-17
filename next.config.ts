@@ -3,13 +3,16 @@ import path from 'path';
 
 // Report-only: the browser logs violations to the console but blocks nothing.
 // Once no violations show up in production, rename the header to `Content-Security-Policy` to enforce it.
+// Osano (cookie consent, app/layout.tsx): the script and its iframe come from cmp.osano.com; it calls the consent,
+// tattle, disclosure, locale and lookups endpoints. SRI isn't possible (osano.js changes on every config publish).
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://cmp.osano.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",
-  "connect-src 'self'",
+  "connect-src 'self' https://cmp.osano.com https://consent.api.osano.com https://tattle.api.osano.com https://disclosure.api.osano.com https://locale.cmp.osano.com https://lookups.api.osano.com",
+  "frame-src https://cmp.osano.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -6,6 +6,9 @@ import { SITE_NAME, SITE_URL } from '@/lib/seo';
 import { getAllTimeVolumeUsd } from '@/lib/dune';
 import { ALL_TIME_VOLUME_LABEL, formatVolume } from '@/lib/formatVolume';
 
+// Public script URL from Osano (Consentimiento de cookies > configuration > Obtener código). Empty = no banner.
+const OSANO_SCRIPT_URL = process.env.NEXT_PUBLIC_OSANO_SCRIPT_URL;
+
 // FK Grotesk Mono
 const fkGroteskMono = localFont({
   src: [
@@ -98,6 +101,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        {/* Osano cookie consent. Must be the first script, synchronous (no async/defer), so it can hold back others until consent. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts -- Osano requires a blocking script */}
+        {OSANO_SCRIPT_URL && <script src={OSANO_SCRIPT_URL} />}
+      </head>
       <body className={`${fkGrotesk.variable} ${fkGroteskMono.variable} ${fkGrotesk.className} antialiased`} suppressHydrationWarning>
         <LenisProvider>{children}</LenisProvider>
       </body>
