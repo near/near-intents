@@ -286,3 +286,181 @@ html.lenis body {
   border-color: rgba(251, 77, 1, 0.3);
   box-shadow: 0 8px 32px rgba(251, 77, 1, 0.1);
 }
+
+/* Osano cookie consent (script in app/layout.tsx): banner, preferences drawer and floating widget in the NEAR Intents
+   look. Selectors are doubled with .osano-cm-window to win over Osano's own stylesheet, which loads after this one. */
+.osano-cm-window {
+  font-family: var(--font-grotesk), Helvetica, Arial, sans-serif;
+}
+
+.osano-cm-window .osano-cm-dialog,
+.osano-cm-window .osano-cm-info {
+  background: #1e1e1e;
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.osano-cm-window .osano-cm-dialog {
+  border-radius: 12px;
+}
+
+.osano-cm-window .osano-cm-info-dialog-header,
+.osano-cm-window .osano-cm-info-views,
+.osano-cm-window .osano-cm-info-views__view,
+.osano-cm-window .osano-cm-view {
+  background: #1e1e1e;
+}
+
+.osano-cm-window .osano-cm-header,
+.osano-cm-window .osano-cm-info-dialog-header__header,
+.osano-cm-window .osano-cm-label {
+  color: #fff;
+}
+
+.osano-cm-window .osano-cm-drawer-item {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Disclosures ("View Disclosures"): cookie tables and the expanded toggle */
+.osano-cm-window .osano-cm-list__list-item {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* The same list class holds the banner's category toggles, which sit on the banner without a box. */
+.osano-cm-window .osano-cm-dialog .osano-cm-list__list-item {
+  background: transparent !important;
+}
+
+.osano-cm-window .osano-cm-disclosure__list::after {
+  background-color: #fb4d01;
+}
+
+.osano-cm-window .osano-cm-disclosure__toggle,
+.osano-cm-window .osano-cm-disclosure__toggle:hover,
+.osano-cm-window .osano-cm-disclosure__toggle:focus,
+.osano-cm-window .osano-cm-disclosure__toggle::before,
+.osano-cm-window .osano-cm-disclosure__toggle::after {
+  color: #fb4d01;
+  border-color: #fb4d01;
+}
+
+/* Disclosure chevrons ("View Disclosures") */
+.osano-cm-window .osano-cm-disclosure__toggle path,
+.osano-cm-window .osano-cm-drawer-toggle path {
+  fill: currentColor;
+}
+
+.osano-cm-window .osano-cm-link,
+.osano-cm-window .osano-cm-content__link,
+.osano-cm-window .osano-cm-storage-policy {
+  color: #fb4d01;
+}
+
+.osano-cm-window .osano-cm-link:hover,
+.osano-cm-window .osano-cm-content__link:hover,
+.osano-cm-window .osano-cm-storage-policy:hover {
+  color: #ff7a3d;
+}
+
+/* Buttons follow the site's CTAs: orange outline, filled on hover. Accept and reject keep the same weight on purpose
+   (consent rules ask for rejecting to be as easy as accepting). */
+.osano-cm-window .osano-cm-button {
+  background: transparent;
+  border: 1px solid #fb4d01;
+  border-radius: 6px;
+  color: #fb4d01;
+  font-family: var(--font-grotesk-mono), monospace;
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.osano-cm-window .osano-cm-button:hover,
+.osano-cm-window .osano-cm-button:focus {
+  background: #fb4d01;
+  border-color: #fb4d01;
+  color: #fff;
+}
+
+/* The drawer's Save is the only action there, so it stays filled. */
+.osano-cm-window .osano-cm-info .osano-cm-save {
+  background: #fb4d01;
+  color: #fff;
+}
+
+.osano-cm-window .osano-cm-info .osano-cm-save:hover,
+.osano-cm-window .osano-cm-info .osano-cm-save:focus {
+  background: #e04401;
+  border-color: #e04401;
+}
+
+.osano-cm-window .osano-cm-toggle__switch {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.osano-cm-window .osano-cm-toggle__input:checked + .osano-cm-toggle__switch,
+.osano-cm-window .osano-cm-toggle__input:disabled:checked + .osano-cm-toggle__switch {
+  background: #fb4d01;
+  border-color: #fb4d01;
+}
+
+.osano-cm-window .osano-cm-pill,
+.osano-cm-window .osano-cm-toggle__pill {
+  background: rgba(251, 77, 1, 0.15);
+  color: #fb4d01;
+}
+
+.osano-cm-window .osano-cm-close {
+  background: transparent;
+}
+
+/* The X stays white in every state; focus is shown by Osano's outline ring. */
+.osano-cm-window .osano-cm-close,
+.osano-cm-window .osano-cm-close:hover,
+.osano-cm-window .osano-cm-close:focus {
+  background: transparent;
+  color: #fff;
+  stroke: #fff;
+}
+
+/* Osano paints the drawer header (and a fade below it) with gradients of its own background color.
+   The right padding keeps long titles (e.g. Spanish) clear of the close button, as FK Grotesk is wider than Osano's font. */
+.osano-cm-window .osano-cm-info-dialog-header__header {
+  background: linear-gradient(#1e1e1e 50px, rgba(30, 30, 30, 0) 100%);
+  padding-right: 3.5em;
+}
+
+.osano-cm-window .osano-cm-info-dialog-header::after {
+  background: linear-gradient(#1e1e1e, rgba(30, 30, 30, 0));
+}
+
+.osano-cm-window .osano-cm-view__footer {
+  background: #1e1e1e;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.osano-cm-window .osano-cm-lock path,
+.osano-cm-window .osano-cm-lock {
+  fill: #fb4d01 !important;
+}
+
+.osano-cm-window .osano-cm-widget__outline {
+  fill: #1e1e1e;
+  stroke: #fb4d01;
+}
+
+.osano-cm-window .osano-cm-widget__dot {
+  fill: #fb4d01;
+}
+
+/* "Powered by Osano" logo (Osano's mark, kept): one SVG with two paths, "Powered by" in Intents orange and "osano" in grey. */
+.osano-cm-window .osano-cm-powered-by__logo path:nth-of-type(1) {
+  fill: #fb4d01 !important;
+}
+
+.osano-cm-window .osano-cm-powered-by__logo path:nth-of-type(2) {
+  fill: rgba(255, 255, 255, 0.55) !important;
+}

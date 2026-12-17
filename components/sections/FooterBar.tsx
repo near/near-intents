@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaXTwitter, FaDiscord, FaTiktok, FaReddit, FaYoutube, FaLinkedin } from 'react-icons/fa6';
 import { Send } from 'lucide-react';
+import { CookiePreferencesButton } from '@/components/shared/CookiePreferencesButton';
 
 export function FooterBar() {
   return (
@@ -41,6 +42,7 @@ export function FooterBar() {
             <a href="https://www.near.org/terms-of-use" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors duration-200">Terms</a>
             <a href="https://www.near.org/privacy" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors duration-200">Privacy</a>
             <a href="https://www.near.org/cookie-policy" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors duration-200">Cookies</a>
+            <CookiePreferencesButton className="text-white/60 hover:text-white transition-colors duration-200" />
             <a href="/disclaimers" className="text-white/60 hover:text-white transition-colors duration-200">Disclaimers</a>
           </div>
         </div>
@@ -76,6 +78,7 @@ export function FooterBar() {
             <a href="https://www.near.org/terms-of-use" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors duration-200">Terms</a>
             <a href="https://www.near.org/privacy" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors duration-200">Privacy</a>
             <a href="https://www.near.org/cookie-policy" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors duration-200">Cookies</a>
+            <CookiePreferencesButton className="text-white/60 hover:text-white transition-colors duration-200" />
             <a href="/disclaimers" className="text-white/60 hover:text-white transition-colors duration-200">Disclaimers</a>
           </div>
         </div>
