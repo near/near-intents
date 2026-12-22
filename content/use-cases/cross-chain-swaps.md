@@ -34,7 +34,7 @@ featuredPartners:
     url: "https://li.fi"
     description: "Cross-chain bridging and DEX aggregation protocol — routes through NEAR Intents for optimal pricing."
   - name: SwapKit
-    logo: "https://swapkit.dev/wp-content/uploads/2024/04/cropped-swapkit-icon.jpg"
+    logo: "/logos/partners/swapkit-icon.svg"
     url: "https://swapkit.dev"
     description: "Multi-chain swap SDK powering THORSwap — integrates NEAR Intents alongside THORChain and Chainflip."
   - name: Gem Wallet

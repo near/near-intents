@@ -9,6 +9,16 @@ import { ALL_TIME_VOLUME_LABEL, formatVolume } from '@/lib/formatVolume';
 // Public script URL from Osano (Consentimiento de cookies > configuration > Obtener código). Empty = no banner.
 const OSANO_SCRIPT_URL = process.env.NEXT_PUBLIC_OSANO_SCRIPT_URL;
 
+// In Permissive/Strict mode Osano inserts its banner as the FIRST child of <body> before React hydrates,
+// which React rejects (error #418) and re-renders the whole page on the client. A node at the END of <body>
+// is ignored by hydration, so keep Osano's container there.
+const OSANO_MOVE_TO_END = `(function(){
+  var mo=new MutationObserver(check);
+  function fix(){var w=document.body.querySelector(':scope>.osano-cm-window');if(w&&w.nextElementSibling)document.body.appendChild(w);}
+  function check(){if(document.body){mo.disconnect();mo.observe(document.body,{childList:true});fix();}}
+  if(document.body)check();else mo.observe(document,{childList:true,subtree:true});
+})();`;
+
 // FK Grotesk Mono
 const fkGroteskMono = localFont({
   src: [
@@ -105,6 +115,7 @@ export default function RootLayout({
         {/* Osano cookie consent. Must be the first script, synchronous (no async/defer), so it can hold back others until consent. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts -- Osano requires a blocking script */}
         {OSANO_SCRIPT_URL && <script src={OSANO_SCRIPT_URL} />}
+        {OSANO_SCRIPT_URL && <script dangerouslySetInnerHTML={{ __html: OSANO_MOVE_TO_END }} />}
       </head>
       <body className={`${fkGrotesk.variable} ${fkGroteskMono.variable} ${fkGrotesk.className} antialiased`} suppressHydrationWarning>
         <LenisProvider>{children}</LenisProvider>
